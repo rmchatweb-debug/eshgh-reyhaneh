@@ -3,172 +3,332 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عشق ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:20px;text-align:center;
- font-family:Tahoma,sans-serif;
- background:linear-gradient(140deg,#ffe1ed,#eadcff,#fff4f8);
- color:#814568;
+* {
+  box-sizing: border-box;
 }
-.container{max-width:650px;margin:auto}
-h1{font-size:65px;color:#d65d98;text-shadow:0 4px 18px pink}
-.card{
- background:#ffffffdf;border-radius:25px;
- padding:25px;margin:25px 0;
- box-shadow:0 10px 35px #d98ab344;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, sans-serif;
+  background: linear-gradient(135deg, #ffe1ef, #e8d8ff, #fff0f7);
+  color: #773c67;
+  text-align: center;
+  overflow-x: hidden;
 }
-h2{color:#c6538a}
-.timer{
- display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+
+.container {
+  width: 90%;
+  max-width: 650px;
+  margin: 45px auto;
+  padding: 28px 20px;
+  background: rgba(255,255,255,.75);
+  border: 2px solid white;
+  border-radius: 28px;
+  box-shadow: 0 10px 35px #c98bb955;
 }
-.unit{background:#ffe5f0;border-radius:17px;padding:17px 5px}
-.num{font-size:30px;font-weight:bold;color:#b94d83}
-.label{font-size:13px;margin-top:8px}
-.note{line-height:2.2}
-.letter{text-align:right;line-height:2.6;white-space:pre-line}
-.heart{
- position:fixed;bottom:-30px;color:#e878a9;
- animation:float 8s linear infinite;pointer-events:none;
+
+h1 {
+  font-size: 38px;
+  color: #e45b9c;
+  margin-bottom: 12px;
 }
-@keyframes float{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+.subtitle {
+  font-size: 16px;
+  line-height: 2;
 }
-footer{padding:25px}
+
+.heart {
+  font-size: 45px;
+  animation: beat 1s infinite;
+  margin: 20px;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+h2 {
+  color: #d65b9b;
+  margin-top: 30px;
+}
+
+.timer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.time-box {
+  background: #ffe2f0;
+  border: 1px solid #ffc1df;
+  border-radius: 16px;
+  padding: 15px 5px;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 25px;
+  color: #d94d91;
+  margin-bottom: 8px;
+}
+
+.time-box span {
+  font-size: 13px;
+}
+
+.message {
+  background: #fff0f7;
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 25px;
+  line-height: 2.5;
+  text-align: right;
+  font-size: 15px;
+}
+
+.music-btn {
+  border: none;
+  background: linear-gradient(45deg, #ed78ad, #b78ae8);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 20px 0;
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 13px;
+  color: #a56c98;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp 8s linear infinite;
+  pointer-events: none;
+  opacity: .7;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <div class="container">
 
-<h1>عشق ❤️</h1>
-<p>این دنیای کوچیک فقط برای تو ساخته شده ریحانه جان 🌸</p>
+  <h1>عشق ❤️</h1>
 
-<div class="card">
-<h2>⏳ شمارشگر انتظار من</h2>
+  <div class="subtitle">
+    این دنیای کوچیک فقط برای تو ساخته شده ریحانه جان 🌸
+  </div>
 
-<div class="timer">
- <div class="unit"><div class="num" id="years">۰</div><div class="label">سال</div></div>
- <div class="unit"><div class="num" id="months">۰</div><div class="label">ماه</div></div>
- <div class="unit"><div class="num" id="days">۰</div><div class="label">روز</div></div>
- <div class="unit"><div class="num" id="hours">۰</div><div class="label">ساعت</div></div>
- <div class="unit"><div class="num" id="minutes">۰</div><div class="label">دقیقه</div></div>
- <div class="unit"><div class="num" id="seconds">۰</div><div class="label">ثانیه</div></div>
-</div>
+  <div class="heart">❤️</div>
 
-<p class="note">
-🧊 این زمان از وقتی شروع شده ک تصمیم گرفتم این سایتو برات بسازم❤️‍🩹❤️
-</p>
-</div>
+  <h2>⏳ زمان سپری شده</h2>
 
-<div class="card">
-<h2>💌 نامه‌ای برای ریحانه</h2>
-<div class="letter">سلام عشق زندگیم امیدوارم از هر کجا میبینی این نامه رو سلامت باشی......
+  <p>
+    🧊این زمان از وقتی شروع شده ک تصمیم گرفتم این سایتو برات بسازم❤️‍🩹❤️
+  </p>
 
-فقط این نامه رو گذاشتم براتو ک بدونی چند سال منتظرت بودم❤️❤️‍🩹
+  <div class="timer">
+    <div class="time-box">
+      <strong id="years">0</strong>
+      <span>سال</span>
+    </div>
 
-ولی اینو میدونستم ک هیچ وقت هیچ وقت از یادم نمیری برا همین این شمارشگرو گذاشتم تا بدونی چند سال منتظرت بودم🫡
+    <div class="time-box">
+      <strong id="months">0</strong>
+      <span>ماه</span>
+    </div>
 
-با نهایت عشق برای تو❤️❤️‍🩹🧊</div>
-</div>
+    <div class="time-box">
+      <strong id="days">0</strong>
+      <span>روز</span>
+    </div>
 
-<div class="card">
-<h2>🎵 آهنگ مخصوص تو</h2>
-<p>درگیر عشق تو شدم ❤️</p>
-<p>به‌زودی...</p>
-</div>
+    <div class="time-box">
+      <strong id="hours">0</strong>
+      <span>ساعت</span>
+    </div>
 
-<footer>ساخته شده با عشق برای ریحانه 🌷❤️</footer>
+    <div class="time-box">
+      <strong id="minutes">0</strong>
+      <span>دقیقه</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="seconds">0</strong>
+      <span>ثانیه</span>
+    </div>
+  </div>
+
+  <h2>💌 یک نامه برای تو</h2>
+
+  <div class="message">
+    سلام عشق زندگیم امیدوارم از هر کجا میبینی این نامه رو سلامت باشی......
+
+    <br><br>
+
+    فقط این نامه رو گذاشتم براتو ک بدونی چند سال منتظرت بودم❤️❤️‍🩹
+
+    <br><br>
+
+    ولی اینو میدونستم ک هیچ وقت هیچ وقت از یادم نمیری برا همین این شمارشگرو گذاشتم تا بدونی چند سال منتظرت بودم🫡
+
+    <br><br>
+
+    با نهایت عشق برای تو❤️❤️‍🩹🧊
+  </div>
+
+  <h2>🎵 آهنگ مخصوص</h2>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    🎵 پخش آهنگ ❤️
+  </button>
+
+  <audio id="music" loop>
+    <source src="Emo%20band%20-%20Dargire%20Eshghe%20To%20Shodam%20(320).mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="footer">
+    ساخته شده با ❤️ برای ریحانه 🌸
+  </div>
+
 </div>
 
 <script>
-
-// فقط اولین بار زمان شروع ذخیره می‌شود
+// شروع شمارشگر در اولین بازدید هر مرورگر
 const KEY = "eshgh_start_time";
 
 let start = localStorage.getItem(KEY);
 
 if (!start) {
- start = Date.now().toString();
- localStorage.setItem(KEY, start);
+  start = Date.now().toString();
+  localStorage.setItem(KEY, start);
 }
 
 start = Number(start);
 
-const fa = n => new Intl.NumberFormat("fa-IR").format(n);
-
 function updateTimer() {
- const now = Date.now();
+  const now = new Date();
+  const beginning = new Date(start);
 
- let years = 0;
- let months = 0;
+  let years = now.getFullYear() - beginning.getFullYear();
+  let months = now.getMonth() - beginning.getMonth();
+  let days = now.getDate() - beginning.getDate();
 
- let a = new Date(start);
- let b = new Date(now);
+  if (days < 0) {
+    months--;
+    const previousMonth = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      0
+    ).getDate();
+    days += previousMonth;
+  }
 
- years = b.getFullYear() - a.getFullYear();
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
 
- let anchor = new Date(a);
- anchor.setFullYear(a.getFullYear() + years);
+  let hours = now.getHours() - beginning.getHours();
+  let minutes = now.getMinutes() - beginning.getMinutes();
+  let seconds = now.getSeconds() - beginning.getSeconds();
 
- if (anchor > b) {
-  years--;
-  anchor = new Date(a);
-  anchor.setFullYear(a.getFullYear() + years);
- }
+  if (seconds < 0) {
+    minutes--;
+    seconds += 60;
+  }
 
- months = (b.getFullYear()-anchor.getFullYear())*12
-          + b.getMonth()-anchor.getMonth();
+  if (minutes < 0) {
+    hours--;
+    minutes += 60;
+  }
 
- let monthAnchor = new Date(anchor);
- monthAnchor.setMonth(anchor.getMonth()+months);
+  if (hours < 0) {
+    days--;
+    hours += 24;
+  }
 
- if(monthAnchor > b) {
-  months--;
-  monthAnchor = new Date(anchor);
-  monthAnchor.setMonth(anchor.getMonth()+months);
- }
+  if (days < 0) {
+    const previousMonth = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      0
+    ).getDate();
+    months--;
+    days += previousMonth;
+  }
 
- let remaining = now - monthAnchor;
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
 
- const dayMs = 86400000;
- const hourMs = 3600000;
- const minuteMs = 60000;
-
- let days = Math.floor(remaining/dayMs);
- remaining %= dayMs;
-
- let hours = Math.floor(remaining/hourMs);
- remaining %= hourMs;
-
- let minutes = Math.floor(remaining/minuteMs);
- remaining %= minuteMs;
-
- let seconds = Math.floor(remaining/1000);
-
- const values = [years,months,days,hours,minutes,seconds];
- const ids = ["years","months","days","hours","minutes","seconds"];
-
- ids.forEach((id,i)=>{
-  document.getElementById(id).textContent = fa(values[i]);
- });
+  document.getElementById("years").textContent = years;
+  document.getElementById("months").textContent = months;
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
 }
 
 updateTimer();
-setInterval(updateTimer,1000);
+setInterval(updateTimer, 1000);
 
-// قلب‌های شناور
-for(let i=0;i<15;i++){
- const h=document.createElement("div");
- h.className="heart";
- h.textContent=["♥","♡","🌸"][i%3];
- h.style.left=Math.random()*100+"%";
- h.style.animationDelay=Math.random()*8+"s";
- h.style.fontSize=(15+Math.random()*20)+"px";
- document.body.appendChild(h);
+// پخش و توقف آهنگ
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      musicBtn.textContent = "⏸ توقف آهنگ";
+    }).catch(() => {
+      musicBtn.textContent = "❌ فایل آهنگ پیدا نشد";
+    });
+  } else {
+    music.pause();
+    musicBtn.textContent = "🎵 پخش آهنگ ❤️";
+  }
 }
+
+// قلب‌ها و گل‌های شناور
+const symbols = ["❤️", "💗", "🌸", "💕", "✨"];
+
+function createFloating() {
+  const item = document.createElement("div");
+  item.className = "floating";
+  item.textContent = symbols[
+    Math.floor(Math.random() * symbols.length)
+  ];
+
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.fontSize = (15 + Math.random() * 20) + "px";
+  item.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(), 10000);
+}
+
+setInterval(createFloating, 700);
 </script>
 
 </body>

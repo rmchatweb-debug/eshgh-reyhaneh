@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عشق ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;text-align:center;
+ font-family:Tahoma,sans-serif;
+ background:linear-gradient(140deg,#ffe1ed,#eadcff,#fff4f8);
+ color:#814568;
+}
+.container{max-width:650px;margin:auto}
+h1{font-size:65px;color:#d65d98;text-shadow:0 4px 18px pink}
+.card{
+ background:#ffffffdf;border-radius:25px;
+ padding:25px;margin:25px 0;
+ box-shadow:0 10px 35px #d98ab344;
+}
+h2{color:#c6538a}
+.timer{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.unit{background:#ffe5f0;border-radius:17px;padding:17px 5px}
+.num{font-size:30px;font-weight:bold;color:#b94d83}
+.label{font-size:13px;margin-top:8px}
+.note{line-height:2.2}
+.letter{text-align:right;line-height:2.6;white-space:pre-line}
+.heart{
+ position:fixed;bottom:-30px;color:#e878a9;
+ animation:float 8s linear infinite;pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+footer{padding:25px}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>عشق ❤️</h1>
+<p>این دنیای کوچیک فقط برای تو ساخته شده ریحانه جان 🌸</p>
+
+<div class="card">
+<h2>⏳ شمارشگر انتظار من</h2>
+
+<div class="timer">
+ <div class="unit"><div class="num" id="years">۰</div><div class="label">سال</div></div>
+ <div class="unit"><div class="num" id="months">۰</div><div class="label">ماه</div></div>
+ <div class="unit"><div class="num" id="days">۰</div><div class="label">روز</div></div>
+ <div class="unit"><div class="num" id="hours">۰</div><div class="label">ساعت</div></div>
+ <div class="unit"><div class="num" id="minutes">۰</div><div class="label">دقیقه</div></div>
+ <div class="unit"><div class="num" id="seconds">۰</div><div class="label">ثانیه</div></div>
+</div>
+
+<p class="note">
+🧊 این زمان از وقتی شروع شده ک تصمیم گرفتم این سایتو برات بسازم❤️‍🩹❤️
+</p>
+</div>
+
+<div class="card">
+<h2>💌 نامه‌ای برای ریحانه</h2>
+<div class="letter">سلام عشق زندگیم امیدوارم از هر کجا میبینی این نامه رو سلامت باشی......
+
+فقط این نامه رو گذاشتم براتو ک بدونی چند سال منتظرت بودم❤️❤️‍🩹
+
+ولی اینو میدونستم ک هیچ وقت هیچ وقت از یادم نمیری برا همین این شمارشگرو گذاشتم تا بدونی چند سال منتظرت بودم🫡
+
+با نهایت عشق برای تو❤️❤️‍🩹🧊</div>
+</div>
+
+<div class="card">
+<h2>🎵 آهنگ مخصوص تو</h2>
+<p>درگیر عشق تو شدم ❤️</p>
+<p>به‌زودی...</p>
+</div>
+
+<footer>ساخته شده با عشق برای ریحانه 🌷❤️</footer>
+</div>
+
+<script>
+
+// فقط اولین بار زمان شروع ذخیره می‌شود
+const KEY = "eshgh_start_time";
+
+let start = localStorage.getItem(KEY);
+
+if (!start) {
+ start = Date.now().toString();
+ localStorage.setItem(KEY, start);
+}
+
+start = Number(start);
+
+const fa = n => new Intl.NumberFormat("fa-IR").format(n);
+
+function updateTimer() {
+ const now = Date.now();
+
+ let years = 0;
+ let months = 0;
+
+ let a = new Date(start);
+ let b = new Date(now);
+
+ years = b.getFullYear() - a.getFullYear();
+
+ let anchor = new Date(a);
+ anchor.setFullYear(a.getFullYear() + years);
+
+ if (anchor > b) {
+  years--;
+  anchor = new Date(a);
+  anchor.setFullYear(a.getFullYear() + years);
+ }
+
+ months = (b.getFullYear()-anchor.getFullYear())*12
+          + b.getMonth()-anchor.getMonth();
+
+ let monthAnchor = new Date(anchor);
+ monthAnchor.setMonth(anchor.getMonth()+months);
+
+ if(monthAnchor > b) {
+  months--;
+  monthAnchor = new Date(anchor);
+  monthAnchor.setMonth(anchor.getMonth()+months);
+ }
+
+ let remaining = now - monthAnchor;
+
+ const dayMs = 86400000;
+ const hourMs = 3600000;
+ const minuteMs = 60000;
+
+ let days = Math.floor(remaining/dayMs);
+ remaining %= dayMs;
+
+ let hours = Math.floor(remaining/hourMs);
+ remaining %= hourMs;
+
+ let minutes = Math.floor(remaining/minuteMs);
+ remaining %= minuteMs;
+
+ let seconds = Math.floor(remaining/1000);
+
+ const values = [years,months,days,hours,minutes,seconds];
+ const ids = ["years","months","days","hours","minutes","seconds"];
+
+ ids.forEach((id,i)=>{
+  document.getElementById(id).textContent = fa(values[i]);
+ });
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+
+// قلب‌های شناور
+for(let i=0;i<15;i++){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["♥","♡","🌸"][i%3];
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDelay=Math.random()*8+"s";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
